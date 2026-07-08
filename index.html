@@ -186,13 +186,13 @@
             using Bitcoin-style proof-of-work shares, without using a separate sharechain.
           </p>
           <div class="section-actions">
-            <a class="button" href="GridPool__Decentralizing_Pools.mp4">Download video</a>
+            <a class="button" href="GridPool_for_Cypherpunks.mp4">Download video</a>
             <a class="button" href="GridPool_Architecture.pdf">Read the (AI slop) slide deck</a>
           </div>
         </div>
         <div class="video-card">
           <video controls preload="metadata" playsinline>
-            <source src="GridPool__Decentralizing_Pools.mp4" type="video/mp4" />
+            <source src="GridPool_for_Cypherpunks.mp4" type="video/mp4" />
             Your browser does not support embedded video.
           </video>
         </div>
@@ -302,8 +302,8 @@
               Not in the classic sense. A high-difficulty proof is work already
               performed, and old proofs are displaced as new unpaid work arrives.
               Leaving after a lucky proof gives up future proof opportunities and
-              slot-0 block-finder upside. That said, this deserves open
-              simulation rather than slogans.
+              slot-0 block-finder upside. Current simulations treat this as an
+              economic tradeoff, not a magic exploit.
             </p>
           </details>
           <details class="faq-item">
@@ -311,9 +311,9 @@
             <p>
               They may still be paid for valid work they already contributed,
               but their proofs decay out of the bounded reserve as stronger work
-              arrives. The key question is whether leaving improves expected
-              value versus continuous mining; that is one of the first planned
-              models.
+              arrives. If their old work survives until a GridPool block, they
+              can be paid for it; if stronger work arrives first, those proofs
+              fall out of the live payout snapshot.
             </p>
           </details>
           <details class="faq-item">
@@ -322,7 +322,9 @@
               GridPool avoids a sharechain, but it still has consensus rules.
               Nodes verify proof-of-work, Merkle roots, coinbase outputs, slot-0
               attribution, parent context, payout snapshot context, and duplicate
-              status. Competing states can be compared by verifiable work.
+              status. V2.1 treats Bitcoin-block snapshot boundaries as local
+              finality points and merges valid current-parent work forward
+              instead of blindly rewriting old snapshots.
             </p>
           </details>
           <details class="faq-item">
@@ -351,6 +353,26 @@
               sharechain because there is no sharechain. This becomes a
               team-split and censorship-cartel problem, and it is a high-priority
               adversarial simulation target.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Can a home node participate without a public IP address?</summary>
+            <p>
+              Yes, but with a current beta limitation. Outbound-only nodes can
+              connect to public seeds and submit work, and the reference node
+              shows them as live sessions instead of fake public endpoints.
+              Broader hidden-peer relay and NAT traversal are still being
+              hardened, so public nodes are still important for network
+              resilience during beta.
+            </p>
+          </details>
+          <details class="faq-item">
+            <summary>Does every Bitcoin block pay a GridPool round?</summary>
+            <p>
+              No. Ordinary Bitcoin blocks create fresh payout snapshots from
+              unpaid work. They update the template miners should build on, but
+              they do not pay anyone. A payout happens only when a GridPool miner
+              finds a real Bitcoin block that pays the active snapshot.
             </p>
           </details>
         </div>
