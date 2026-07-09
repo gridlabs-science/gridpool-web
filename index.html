@@ -386,13 +386,15 @@
       <section class="section connect-section" id="connect" aria-labelledby="connect-title">
         <div class="section-heading">
           <p class="eyebrow">Public beta connection guide</p>
-          <h2 id="connect-title">Connect sovereign, or use the hosted bridge.</h2>
+          <h2 id="connect-title">Connect sovereign, or test the next bridges.</h2>
           <p>
             GridPool is built for sovereign miners who construct their own
             block templates. The preferred path is still DATUM or another
             template-building server connected to your own GridPool node. For
             miners who only have standard Stratum V1 today, a Hydrapool-hosted
-            bridge is being prepared as the easier beta on-ramp.
+            bridge is the easier beta on-ramp. Native Stratum V2 is now
+            available for early testing as the header-only path for firmware
+            that cannot parse large GridPool coinbases.
           </p>
         </div>
 
@@ -474,6 +476,37 @@
             </div>
             <a class="button" href="https://test.gridpool.net" rel="noreferrer">Open testnet node UI</a>
           </article>
+
+          <article class="connect-card">
+            <div class="card-topline">
+              <span class="status status-experimental">SV2 beta</span>
+              <span>Header-only mining</span>
+            </div>
+            <h3>Native Stratum V2 beta</h3>
+            <p>
+              Use this with native Stratum V2 clients that support Job
+              Declaration. This path is intended to avoid Stratum V1 coinbase
+              size limits by sending header-oriented mining work to the client.
+            </p>
+            <div class="endpoint-list" aria-label="Mainnet Stratum V2 endpoint">
+              <div class="copy-row">
+                <span>SV2 Host</span>
+                <code>sv2.main.gridpool.net</code>
+                <button type="button" class="copy-button" data-copy="sv2.main.gridpool.net">Copy</button>
+              </div>
+              <div class="copy-row">
+                <span>SV2 Port</span>
+                <code>34265</code>
+                <button type="button" class="copy-button" data-copy="34265">Copy</button>
+              </div>
+              <div class="copy-row copy-row-key">
+                <span>SV2 pubkey</span>
+                <code>9auqWEzQDVyd2oe1JVGFLMLHZtCo2FFqZwtKA5gd9xbuEu7PH72</code>
+                <button type="button" class="copy-button" data-copy="9auqWEzQDVyd2oe1JVGFLMLHZtCo2FFqZwtKA5gd9xbuEu7PH72">Copy</button>
+              </div>
+            </div>
+            <a class="button" href="https://github.com/gridlabs-science/boot-protocol/blob/main/docs/stratum-v2-gridpool-integration-plan.md" rel="noreferrer">Read SV2 adapter plan</a>
+          </article>
         </div>
 
         <div class="trust-path-grid">
@@ -486,9 +519,9 @@
             </p>
           </article>
           <article class="notice-box notice-box-strong">
-            <strong>Next beta path: hosted Stratum V1 through Hydrapool</strong>
+            <strong>Hosted bridge: Stratum V1 through Hydrapool</strong>
             <p>
-              For miners who do not run DATUM yet, the planned bridge is a
+              For miners who do not run DATUM yet, the beta bridge is a
               standard Stratum V1 endpoint backed by Hydrapool. This path is
               less sovereign because the bridge constructs work for you, and it
               follows the same beta support model: a canonical optional Grid Labs
@@ -498,6 +531,21 @@
               <span>Target endpoint</span>
               <code>stratum+tcp://stratum.main.gridpool.net:3333</code>
               <button type="button" class="copy-button" data-copy="stratum+tcp://stratum.main.gridpool.net:3333">Copy</button>
+            </div>
+          </article>
+          <article class="notice-box notice-box-strong">
+            <strong>Native path: Stratum V2 Job Declaration</strong>
+            <p>
+              The live SV2 beta endpoint speaks native SV2 to compatible
+              clients and relays accepted shares into GridPool's proof API. This
+              is the experimental header-only path. The SV1 translator remains
+              an SV1 compatibility bridge and does not solve coinbase-size
+              limits for legacy firmware.
+            </p>
+            <div class="copy-row install-command">
+              <span>Endpoint</span>
+              <code>sv2.main.gridpool.net:34265</code>
+              <button type="button" class="copy-button" data-copy="sv2.main.gridpool.net:34265">Copy</button>
             </div>
           </article>
           <article class="notice-box notice-box-strong">
@@ -540,8 +588,9 @@
             <strong>3. Point ASICs at DATUM</strong>
             <p>
               Your miner talks Stratum to DATUM. If you are using the hosted
-              Hydrapool bridge once it is live, point the ASIC directly at the
-              hosted Stratum endpoint instead.
+              Hydrapool bridge, point the ASIC directly at the hosted Stratum
+              endpoint instead. Native SV2 clients can use the beta SV2 endpoint
+              above.
             </p>
           </div>
           <div>
@@ -556,10 +605,12 @@
         <aside class="notice-box">
           <strong>Integrator note</strong>
           <p>
-            Hydrapool support is the next bridge target. Other sovereign Stratum
-            servers such as CK Pool, Public Pool, Stratum V2 implementations,
-            and FutureBit-style stacks can integrate through the HTTP
-            share-submission API.
+            Hydrapool and direct HTTP share submission are the current bridge
+            targets. Other sovereign Stratum servers such as CK Pool, Public
+            Pool, Stratum V2 implementations, and FutureBit-style stacks can
+            integrate through the HTTP share-submission API. SV2 implementers
+            can use the live beta endpoint or start from
+            <code>/api/mining/sv2-work-selection</code>.
           </p>
         </aside>
       </section>

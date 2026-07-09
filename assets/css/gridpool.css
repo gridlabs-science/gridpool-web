@@ -764,7 +764,7 @@ code {
 }
 
 .connect-layout {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-bottom: 18px;
 }
 
@@ -819,6 +819,11 @@ code {
 .status-live {
   border-color: rgba(88, 240, 124, 0.5);
   color: var(--green);
+}
+
+.status-experimental {
+  border-color: rgba(140, 53, 255, 0.56);
+  color: #c7a6ff;
 }
 
 .endpoint-list {
