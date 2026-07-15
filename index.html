@@ -484,9 +484,12 @@
             </div>
             <h3>Native Stratum V2 beta</h3>
             <p>
-              Use this with native Stratum V2 clients that support Job
-              Declaration. This path is intended to avoid Stratum V1 coinbase
-              size limits by sending header-oriented mining work to the client.
+              Use this with native Stratum V2 clients. The public beta runs the
+              GridPool fork of SRI Pool directly, avoiding Job Declaration
+              overhead and Stratum V1 coinbase-size limits. Set your mainnet
+              payout address as the channel identity for direct slot-0 credit.
+              The hosted endpoint charges a 2% operator fee through staggered
+              work slices; sovereign self-hosted deployments can disable it.
             </p>
             <div class="endpoint-list" aria-label="Mainnet Stratum V2 endpoint">
               <div class="copy-row">
@@ -505,7 +508,7 @@
                 <button type="button" class="copy-button" data-copy="9auqWEzQDVyd2oe1JVGFLMLHZtCo2FFqZwtKA5gd9xbuEu7PH72">Copy</button>
               </div>
             </div>
-            <a class="button" href="https://github.com/gridlabs-science/boot-protocol/blob/main/docs/stratum-v2-gridpool-integration-plan.md" rel="noreferrer">Read SV2 adapter plan</a>
+            <a class="button" href="https://github.com/gridlabs-science/gridpool-sv2-pool" rel="noreferrer">View the SV2 pool fork</a>
           </article>
         </div>
 
@@ -534,13 +537,12 @@
             </div>
           </article>
           <article class="notice-box notice-box-strong">
-            <strong>Native path: Stratum V2 Job Declaration</strong>
+            <strong>Native path: GridPool SV2 Pool</strong>
             <p>
-              The live SV2 beta endpoint speaks native SV2 to compatible
-              clients and relays accepted shares into GridPool's proof API. This
-              is the experimental header-only path. The SV1 translator remains
-              an SV1 compatibility bridge and does not solve coinbase-size
-              limits for legacy firmware.
+              The live public beta uses a focused fork of SRI Pool. It speaks
+              native SV2 to compatible clients, assigns slot 0 per channel, and
+              sends accepted-share telemetry and qualifying proofs to GridPool.
+              It retains SRI's direct Bitcoin Core block-submission path.
             </p>
             <div class="copy-row install-command">
               <span>Endpoint</span>
@@ -650,6 +652,11 @@
             <span>GitHub</span>
             <strong>GridPool reference implementation source</strong>
             <small>Node implementation, DATUM integration, WebUI, and docs.</small>
+          </a>
+          <a class="resource-card" href="https://github.com/gridlabs-science/gridpool-sv2-pool" rel="noreferrer">
+            <span>GitHub</span>
+            <strong>GridPool Stratum V2 pool</strong>
+            <small>SRI Pool fork providing native SV2 channels, per-miner slot-0 attribution, and GridPool proof submission.</small>
           </a>
         </div>
       </section>
