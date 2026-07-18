@@ -2,6 +2,10 @@
 
 Static landing page for GridPool.
 
+Project-wide technical context and source-of-truth navigation live in the
+[GridPool handbook](https://github.com/gridlabs-science/gridpool-handbook).
+This repository owns only public website presentation and connection guidance.
+
 ## Local Preview
 
 ```bash
