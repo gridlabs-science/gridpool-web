@@ -184,17 +184,18 @@ The reference beta uses 300 conceptual payout slots. Each slot payout value is
 unassigned coinbase value, which includes one conceptual slot, any subsidy
 remainder, and all transaction fees.
 
-If the support fee is enabled, the post-slot-0 output order is:
+On the **public reference network** (required; ADR-0007 accepted 2026-07-19),
+the post-slot-0 output order is:
 
 1. the canonical Grid Labs support output;
 2. up to 298 shared proof payouts sorted by proof difficulty.
 
-If the support fee is disabled, the post-slot-0 output order is up to 299 shared
-proof payouts sorted by proof difficulty.
+Support-off (up to 299 shared proof payouts, no support slot) is not an
+interoperable reference-network dialect. It may exist only as an experimental
+or private profile.
 
-The support fee address is canonical. A node MAY enable or disable the canonical
-support slot, but MUST NOT replace it with a custom support address and still
-claim compatibility with the reference support-fee variant.
+The support fee address is canonical. A node MUST NOT replace it with a custom
+support address and still claim compatibility with the reference network.
 
 If the same script appears multiple times in the payout snapshot, an
 implementation MAY compress those entries into one coinbase output with the
