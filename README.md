@@ -20,6 +20,16 @@ http://127.0.0.1:8080/
 
 ## GitHub Pages
 
+The homepage is the native SV2 quick start. Keep the hosted status notice in
+place until an off-LAN miner verifies jobs and payout attribution. Verify the
+live authority key and work-time fee before updating those copy fields.
+
+`/donate/256foundation/` reads the public Main donation projection at
+`/api/donations/v1/256foundation`. It requires channel-scoped SV2 telemetry and
+the opt-in reference node feed. Until those are deployed, stats show
+unavailable rather than falling back to unverified values. The two mining
+paths do not share a leaderboard with the Foundation's own Hashdash.
+
 Recommended setup:
 
 1. Create a dedicated GitHub repository for this folder.
