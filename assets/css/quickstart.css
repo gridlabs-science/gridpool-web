@@ -1,0 +1,54 @@
+.quickstart { background-size: auto, auto, 36px 36px, 36px 36px, auto; }
+.quick-wrap, .quick-footer { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+.quick-intro { padding: clamp(28px, 5vw, 64px) 0 25px; }
+.quick-intro h1 { font-size: clamp(2.1rem, 5.1vw, 3.75rem); line-height: 1.02; letter-spacing: -.055em; margin: .35em 0 0; }
+.quick-intro h1 em { color: var(--green); font-style: normal; }
+.quick-intro > p:last-child { margin-top: 1rem; }
+.live-badge, .setup-values span, .fine-print, .quick-footer, .donation-stat dt {
+  font-family: ui-monospace, "Liberation Mono", monospace; font-size: .83rem;
+}
+.live-badge { display: inline-block; color: var(--green); border-bottom: 1px solid var(--green-2); }
+.live-badge span { color: var(--muted); }
+.setup-grid { display: grid; grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr); gap: 16px; }
+.setup-card { min-width: 0; padding: clamp(17px, 3vw, 28px); border: 1px solid var(--line); background: var(--panel); }
+.setup-card.hosted { border-top: 2px solid var(--green); }
+.setup-card.sovereign { border-top: 2px solid var(--amber); }
+.setup-card h2, .quick-why h2 { font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.1; margin-bottom: .5rem; }
+.setup-card p { margin-bottom: .8rem; }
+.setup-card p:last-child { margin-bottom: 0; }
+.setup-card a:not(.install-link), .quick-why a, .quick-footer a { text-decoration: underline; text-underline-offset: .25em; }
+.setup-values > div { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr) auto; align-items: center; gap: .65rem; padding: .4rem 0; border-top: 1px solid var(--line); }
+.setup-values code { display: block; background: none; border: 0; padding: 0; overflow-wrap: anywhere; }
+.setup-values .copy-button { min-height: 36px; }
+.availability { color: var(--amber); font-size: .88rem; }
+.fine-print { padding-top: .65rem; }
+.install-link { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem .7rem; padding: .65rem .8rem; margin-bottom: .55rem; background: var(--panel-2); border: 1px solid var(--line); font-weight: 750; }
+.install-link:hover, .install-link:focus-visible { border-color: var(--green); }
+.install-link span { font-size: .8rem; color: var(--green); }
+.quick-why, .quick-footer { padding-block: 24px; border-top: 1px solid var(--line); }
+.quick-why { margin-top: 22px; }
+.quick-why p { max-width: 68ch; }
+.quick-why a, .quick-footer a { display: inline-block; margin: .25rem 1.1rem .25rem 0; }
+.quick-footer { margin-top: 18px; color: var(--muted); }
+.donation-stat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.donation-stat div { padding-block: .7rem; border-top: 1px solid var(--line); min-width: 0; }
+.donation-stat dt { color: var(--muted); }
+.donation-stat dd { margin: 0; overflow-wrap: anywhere; font-size: 1.12rem; }
+.donation-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9rem; }
+.donation-table th, .donation-table td { text-align: left; overflow-wrap: anywhere; padding: .5rem .3rem; border-bottom: 1px solid var(--line); }
+.donation-table td:first-child { color: var(--green); }
+.donation-status { margin-top: 1rem; }
+.quickstart a:focus-visible, .quickstart button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.quickstart [id] { scroll-margin-top: 90px; }
+@media (max-width: 740px) {
+  .setup-grid { grid-template-columns: minmax(0, 1fr); }
+  .quick-wrap, .quick-footer { width: calc(100% - 28px); }
+  .setup-values > div { grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .5rem; }
+  .setup-values span { grid-column: 1; color: var(--muted); }
+  .setup-values code { grid-column: 1; }
+  .setup-values .copy-button { grid-column: 2; grid-row: 1 / span 2; }
+  .quickstart .site-header { position: static; gap: .4rem; }
+  .quickstart .site-nav { gap: .35rem .75rem; }
+  .quickstart [id] { scroll-margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { html:has(body.quickstart) { scroll-behavior: auto; } }

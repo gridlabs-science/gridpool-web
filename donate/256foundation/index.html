@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mine for the 256 Foundation | GridPool</title>
+  <link rel="icon" href="../../assets/img/gridpool-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/gridpool.css">
+  <link rel="stylesheet" href="../../assets/css/quickstart.css">
+  <script src="../../assets/js/site.js" defer></script>
+  <script type="module" src="../../assets/js/foundation.js"></script>
+</head>
+<body class="quickstart">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../"><img src="../../assets/img/gridpool-mark.svg" alt="">GridPool</a>
+    <nav class="site-nav" aria-label="Primary"><a href="../../#connect">Connect</a><a href="./" aria-current="page">Donate hash</a><a href="../../resources/">Resources</a></nav>
+  </header>
+  <main id="main" class="quick-wrap">
+    <section class="quick-intro">
+      <p class="eyebrow">Hashrate donation / Mainnet</p>
+      <h1>Mine for the <em>256 Foundation.</em></h1>
+      <p>Use the Foundation's Bitcoin address to direct eligible GridPool rewards to it. A proof or locked slot is not a payment.</p>
+    </section>
+    <div class="setup-grid">
+      <section class="setup-card hosted" aria-labelledby="donate-setup">
+        <h2 id="donate-setup">Point an SV2 miner</h2>
+        <p><a href="../../#connect">Copy the hosted server settings</a> and use the username below, or set this payout address on your own node. The hosted path has a 2% operator work-time fee and is not yet verified for public access.</p>
+        <div class="setup-values">
+          <div><span>Anonymous</span><code>bc1qce93hy5rhg02s6aeu7mfdvxg76x66pqqtrvzs3</code><button class="copy-button" type="button" data-copy="bc1qce93hy5rhg02s6aeu7mfdvxg76x66pqqtrvzs3" aria-label="Copy Foundation payout address">Copy</button></div>
+          <div><span>Public alias</span><code>bc1qce93hy5rhg02s6aeu7mfdvxg76x66pqqtrvzs3.donate-YOUR-ALIAS</code><button class="copy-button" type="button" data-copy="bc1qce93hy5rhg02s6aeu7mfdvxg76x66pqqtrvzs3.donate-YOUR-ALIAS" aria-label="Copy public alias template">Copy</button></div>
+        </div>
+        <p class="fine-print">Replace YOUR-ALIAS with 1–24 letters, digits, hyphens or underscores, starting with a letter or digit. Using the suffix opts into a public shoutout. Labels are self-reported, not verified identities.</p>
+      </section>
+      <section class="setup-card" aria-labelledby="proof-title">
+        <h2 id="proof-title">Foundation payout positions</h2>
+        <p>Main's view of the current payout snapshot and unpaid Work Set.</p>
+        <dl class="donation-stat">
+          <div><dt>Locked payout slots</dt><dd id="locked">Unavailable</dd></div>
+          <div><dt>Provisional positions</dt><dd id="provisional">Unavailable</dd></div>
+          <div><dt>Best retained difficulty</dt><dd id="retained">Unavailable</dd></div>
+          <div><dt>Current provisional ranks</dt><dd id="ranks">Unavailable</dd></div>
+        </dl>
+      </section>
+    </div>
+    <section class="quick-why" aria-labelledby="rundown-title">
+      <p class="eyebrow">Main hosted SV2 only</p>
+      <h2 id="rundown-title">Podcast rundown</h2>
+      <p>Estimated hashrate excludes operator fee work. Accepted shares and best submitted difficulty describe channel activity, not retained proofs or paid rewards. Self-hosted miners don't appear on the hosted leaderboard.</p>
+      <dl class="donation-stat">
+        <div><dt>Estimated donated hashrate / 5 min</dt><dd id="rate5">Unavailable</dd></div>
+        <div><dt>Estimated donated hashrate / 1 hour</dt><dd id="rate60">Unavailable</dd></div>
+        <div><dt>Accepted shares / 24 hours</dt><dd id="shares">Unavailable</dd></div>
+        <div><dt>Best submitted difficulty / 24 hours</dt><dd id="best">Unavailable</dd></div>
+        <div><dt>Active public donor labels / 1 hour</dt><dd id="active">Unavailable</dd></div>
+      </dl>
+      <table class="donation-table" id="donors" hidden>
+        <caption>Opt-in public donors, ranked by best submitted share</caption>
+        <thead><tr><th scope="col">Label</th><th scope="col">1h donated rate</th><th scope="col">24h shares</th><th scope="col">24h best</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="donation-status" id="feed-status" role="status">Live stats are unavailable until the hosted donation feed is verified.</p>
+      <button type="button" class="copy-button" id="copy-rundown" data-copy="" disabled>Copy podcast rundown</button>
+      <p class="fine-print"><a href="https://dash.256f.org/">Open 256 Foundation Hashdash ↗</a> for the Foundation's separate donation pool and leaderboard.</p>
+    </section>
+  </main>
+  <footer class="quick-footer"><a href="../../">GridPool home →</a><a href="https://main.gridpool.net/">Mainnet dashboard ↗</a></footer>
+</body>
+</html>
