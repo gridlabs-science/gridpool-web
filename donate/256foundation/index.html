@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../assets/css/gridpool.css">
   <link rel="stylesheet" href="../../assets/css/quickstart.css">
   <script src="../../assets/js/site.js" defer></script>
-  <script type="module" src="../../assets/js/foundation.js"></script>
+  <script type="module" src="../../assets/js/foundation.js?v=2"></script>
 </head>
 <body class="quickstart">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -21,7 +21,7 @@
     <section class="quick-intro">
       <p class="eyebrow">Hashrate donation / Mainnet</p>
       <h1>Mine for the <em>256 Foundation.</em></h1>
-      <p>Use the Foundation's Bitcoin address to direct eligible GridPool rewards to it. A proof or locked slot is not a payment.</p>
+      <p>Use the Foundation's Bitcoin address to direct eligible GridPool rewards to it. A proof or payout slot is not a payment until a GridPool block is found.</p>
     </section>
     <div class="setup-grid">
       <section class="setup-card hosted" aria-labelledby="donate-setup">
@@ -32,23 +32,24 @@
           <div><span>Anonymous</span><code>bc1qce93hy5rhg02s6aeu7mfdvxg76x66pqqtrvzs3</code><button class="copy-button" type="button" data-copy="bc1qce93hy5rhg02s6aeu7mfdvxg76x66pqqtrvzs3" aria-label="Copy Foundation payout address">Copy</button></div>
           <div><span>Public alias</span><code>bc1qce93hy5rhg02s6aeu7mfdvxg76x66pqqtrvzs3.donate-YOUR-ALIAS</code><button class="copy-button" type="button" data-copy="bc1qce93hy5rhg02s6aeu7mfdvxg76x66pqqtrvzs3.donate-YOUR-ALIAS" aria-label="Copy public alias template">Copy</button></div>
         </div>
-        <p class="fine-print">Replace YOUR-ALIAS with 1–24 letters, digits, hyphens or underscores, starting with a letter or digit. Using the suffix opts into a public shoutout. Labels are self-reported, not verified identities.</p>
+        <p class="fine-print">Replace YOUR-ALIAS with 1–24 letters, digits, hyphens or underscores, starting with a letter or digit. Using the suffix opts into a public shoutout. </p>
       </section>
       <section class="setup-card" aria-labelledby="proof-title">
         <h2 id="proof-title">Foundation payout positions</h2>
         <p>Main's view of the current payout snapshot and unpaid Work Set.</p>
         <dl class="donation-stat">
-          <div><dt>Locked payout slots</dt><dd id="locked">Unavailable</dd></div>
-          <div><dt>Provisional positions</dt><dd id="provisional">Unavailable</dd></div>
+          <div><dt>Current payout slots</dt><dd id="locked">Unavailable</dd></div>
+          <div><dt>Potential payout</dt><dd id="potential-payout">Unavailable</dd></div>
           <div><dt>Best retained difficulty</dt><dd id="retained">Unavailable</dd></div>
           <div><dt>Current provisional ranks</dt><dd id="ranks">Unavailable</dd></div>
         </dl>
+        <p class="fine-print">Potential payout is what the Foundation's current slots would pay if a GridPool miner found the next block. It excludes the separate block-finder reward.</p>
       </section>
     </div>
     <section class="quick-why" aria-labelledby="rundown-title">
-      <p class="eyebrow">Main hosted SV2 only</p>
+      <p class="eyebrow">Grid Labs hosted SV2 only</p>
       <h2 id="rundown-title">Podcast rundown</h2>
-      <p>Estimated hashrate excludes operator fee work. Accepted shares and best submitted difficulty describe channel activity, not retained proofs or paid rewards. Self-hosted miners don't appear on the hosted leaderboard.</p>
+      <p>Accepted shares and best submitted difficulty describe channel activity, not retained proofs or paid rewards. Self-hosted miners don't appear on this hosted leaderboard.</p>
       <dl class="donation-stat">
         <div><dt>Estimated donated hashrate / 5 min</dt><dd id="rate5">Unavailable</dd></div>
         <div><dt>Estimated donated hashrate / 1 hour</dt><dd id="rate60">Unavailable</dd></div>
