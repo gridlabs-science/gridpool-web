@@ -76,6 +76,12 @@
 .quick-why { margin-top: 22px; }
 .quick-why p { max-width: 68ch; }
 .quick-why a, .quick-footer a { display: inline-block; margin: .25rem 1.1rem .25rem 0; }
+.report-wrap { max-width: 880px; }
+.report-wrap .quick-intro a { text-decoration: underline; text-underline-offset: .25em; }
+.field-report h2 { margin-top: 1.5rem; }
+.field-report li { margin-bottom: .6rem; }
+.field-report table { margin-block: 1rem; }
+.field-report pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; }
 .quick-footer { margin-top: 18px; color: var(--muted); }
 .donation-stat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .donation-stat div { padding-block: .7rem; border-top: 1px solid var(--line); min-width: 0; }

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One Miner, Two Decentralized Pools | GridPool</title>
+  <meta name="description" content="A live Testnet5 demonstration of operator-controlled switching between GridPool and P2Pool V2 using the same LuxOS miner session.">
+  <meta name="theme-color" content="#0a0a09">
+  <link rel="canonical" href="https://gridpool.net/resources/testnet5-pool-switch/">
+  <link rel="icon" href="../../assets/img/gridpool-triangle.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/gridpool.css">
+  <link rel="stylesheet" href="../../assets/css/quickstart.css">
+</head>
+<body class="quickstart">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../../"><img src="../../assets/img/gridpool-triangle.svg" alt="" width="42" height="42">GridPool</a>
+    <nav class="site-nav" aria-label="Primary"><a href="../../#connect">Connect</a><a href="../../donate/256foundation/">Donate hash</a><a href="../">Resources</a></nav>
+  </header>
+  <main id="main" class="quick-wrap report-wrap">
+    <header class="quick-intro">
+      <p class="eyebrow">Testnet5 field report · <time datetime="2026-12-12">12 December 2026</time></p>
+      <h1>One Miner, Two Decentralized Pools</h1>
+      <p>GridPool / Hydrapool / P2Pool V2 proof of concept</p>
+      <a href="testnet5-pool-switch-demo.pdf">Printable report (PDF)</a>
+    </header>
+    <article class="setup-card field-report" aria-label="Pool switch demonstration report">
+      <p><strong>Result.</strong> A single, unchanged LuxOS Stratum V1 connection produced a retained GridPool proof and a confirmed P2Pool V2 share after an operator changed the backend. A follow-up run demonstrated a round trip on one live session. When the requested backend was unavailable, the switch was refused and the miner kept submitting accepted work to GridPool.</p>
+      <h2 id="what-ran">What ran</h2>
+      <p>The ASIC connected to a lab-only Stratum gateway in front of two native backends. On the GridPool route, Hydrapool built GridPool payout templates and sent qualifying proof data to the GridPool reference node. On the P2Pool V2 route, a local P2Pool V2 node built its own jobs and submitted qualifying shares to the public Testnet5 sharechain. The operator used a private Unix socket to select the route. The gateway waited for authorization and a usable job before replacing the miner’s active work. It did not translate one pool’s proofs or payout rules into the other’s.</p>
+      <h2 id="live-evidence">Live evidence</h2>
+      <ol type="1"><li><strong>GridPool to P2Pool V2.</strong> Miner session <code>cf5e5535</code> produced the initial GridPool proof listed in the appendix. Its full proof ID was present in both GridPool Work Sets. At 7:35:07 a.m. ET the operator switched that same session to P2Pool V2. Its first Stratum submission was accepted 1.79 s after the first clean job. A qualifying share was accepted about <strong>2m 40s</strong> after the switch. The <a href="https://testnet5.p2poolv2.org/share?hash=79b895254fdebd53c48a563da6e07e5a6d61e8b58620ec815c766f4bc7546a81">public P2Pool V2 peer</a> independently reported that share as <strong>BlockValid / Confirmed</strong> at height <strong>244,916</strong>. Its Bitcoin header hash matched the gateway’s accepted LuxOS submission.</li><li><strong>Live round trip.</strong> A later run kept session <code>b1521350</code> across <strong>GridPool to P2Pool V2 to GridPool</strong>, with accepted Stratum work in both directions. A fresh proof from the first GridPool job on the return route was retained by both GridPool peers. These peers were separate node processes on one host, not independently operated sites.</li><li><strong>Target unavailable.</strong> With GridPool active, the operator stopped only the local P2Pool Stratum relay and requested a switch. The command returned a connection error, the route stayed GridPool, and session <code>b1521350</code> logged accepted GridPool work immediately before and after. The relay was restored.</li></ol>
+      <table class="donation-table"><colgroup><col style="width: 33%" /><col style="width: 33%" /><col style="width: 33%" /></colgroup><thead><tr class="header"><th>Measured round-trip leg</th><th>Command to clean job</th><th>Command to first accepted Stratum share</th></tr></thead><tbody><tr class="odd"><td>GridPool to P2Pool V2</td><td>46.5 ms</td><td>2.54 s</td></tr><tr class="even"><td>P2Pool V2 to GridPool</td><td>4.3 ms</td><td>2.00 s</td></tr></tbody></table>
+      <p>Times come from the lab host’s clock. Clean-job timing ends at gateway dispatch, not confirmed receipt by the ASIC. These are two observations, not a latency benchmark. An accepted Stratum share is not necessarily a qualified sharechain entry or a retained Work Set proof.</p>
+      <h2 id="how-to-read-the-result">How to read the result</h2>
+      <p><strong>The interoperability boundary is job delivery plus submission, not consensus.</strong> Each pool retained control of template construction, attribution, and proof validation. The minimal P2Pool V2 change to review is job-owned submission routing (<code>c2a5ba56</code>), which preserves the issuance context for delayed submits. The lab gateway and its fake-backend routing test are separate from that patch. Hydrapool was built from <code>3fd3adb</code> (2.7.0); the gateway was a sidecar, not a merged feature or a standardized production adapter API. An upstream Hydrapool proposal can focus on the narrow work-provider interface and operator selection rather than shipping this lab gateway unchanged.</p>
+      <p><strong>Share-finding time and switch latency are different measurements.</strong> A 100-share, roughly 11-minute sample implied about 123 TH/s of confirmed sharechain work; the latest half of that sample implied about 148 TH/s. At the switch target, the miner’s original 0.47 TH/s test slice implied a mean wait of about 35 minutes. The temporary ~2 TH/s slice implied 8-9 minutes. The observed 2m 40s was a lucky draw, not a service objective. The original quota was restored.</p>
+      <p><strong>Fail closed does not mean uninterrupted service.</strong> Before the measured round trip, the shared Testnet5 Bitcoin RPC stopped responding. Hydrapool could not issue a fresh GridPool job, and the attempted return did not replace the active route. Recovering the Bitcoin dependency interrupted the first miner session. The successful round trip was then run on a new, healthy session. This was manual selection, not automatic failover or proof of availability through a shared dependency outage. No Bitcoin block, payout, or mainnet compatibility was demonstrated.</p>
+      <h2 id="evidence-appendix">Evidence appendix</h2>
+      <p>Each GridPool proof ID below appeared in <strong>both</strong> Work Sets. Its header was double-SHA256 hashed and matched against the gateway’s log of accepted work from the named ASIC session. For P2Pool V2, the local and public peer matched the full sharechain hash and validation status. The P2Pool sharechain height is not a Bitcoin block height.</p>
+      <pre class="text"><code>Initial GridPool proof | session cf5e5535
+350d42430a269c9fde263d70f82042bf9302412ebe90b5a5c1ac0772a27559e5
+
+Confirmed P2Pool V2 share | session cf5e5535 | height 244,916
+79b895254fdebd53c48a563da6e07e5a6d61e8b58620ec815c766f4bc7546a81
+
+Post-return GridPool proof | session b1521350 | difficulty 102,084
+8c994ccaaab09be7fad7ea1d3d514ded3c6debc4484adfcf8817e837bed548f5</code></pre>
+      <p><strong>End state:</strong> LuxOS remained on the original test allocation, the active route was GridPool, and the P2Pool V2 Stratum relay was running. No miner endpoint or payout settings were changed.</p>
+    </article>
+  </main>
+  <footer class="quick-footer"><a href="../">Back to Resources →</a><a href="../../#connect">Connect a miner →</a></footer>
+</body>
+</html>
